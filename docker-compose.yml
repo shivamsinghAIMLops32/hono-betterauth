@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: pg-db
+    ports:
+      - "5432:5432"
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mydatabase
+    volumes:
+      - pgdata:/var/lib/postgresql
+      
+volumes:
+  pgdata:
+    driver: local 
